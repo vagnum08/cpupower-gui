@@ -391,7 +391,7 @@ msgid ""
 "Energy profiles other than performance are not allowed when the governor is "
 "set to performance."
 msgstr ""
-"Andere Energieprofile als die Leistungsaufnahme sind nicht zulässig, wenn der Regler
+"Andere Energieprofile als die Leistungsaufnahme sind nicht zulässig, wenn der Regler "
 "auf Leistungsaufnahme“ eingestellt ist."
 
 #: cpupower_gui/window.py:891
