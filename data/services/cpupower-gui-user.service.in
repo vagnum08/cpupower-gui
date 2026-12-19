@@ -2,6 +2,7 @@
 Description=Apply cpupower-gui config at user login
 After=default.target graphical-session-pre.target
 Wants=default.target graphical-session-pre.target
+ConditionPathExistsGlob=/sys/devices/system/cpu/cpu[0-9]*/cpufreq
 
 [Service]
 Type=oneshot

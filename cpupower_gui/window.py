@@ -214,7 +214,9 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
         for cpu in self.online_cpus:
             self.settings[cpu] = CpuSettings(cpu)
             self._update_treeview_style(cpu, False)
-        self.energy_pref_avail = self.settings[0].energy_pref_avail
+        self.energy_pref_avail = (
+            self.settings[0].energy_pref_avail if 0 in self.settings else False
+        )
 
     def update_cpubox(self):
         """Update the CPU Combobox"""
@@ -224,7 +226,8 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
         for cpu in self.online_cpus:
             self.cpu_store.append(CpuCore(cpu))
 
-        self.cpu_box.set_selected_index(0)
+        if len(self.cpu_store) > 0:
+            self.cpu_box.set_selected_index(0)
 
     def configure_gui(self):
         """Configures GUI based on the config file"""
@@ -610,6 +613,7 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
     def _update_tree_view(self):
         """Updates the tree view"""
         self.tree_store = Gtk.ListStore(int, bool, float, float, str, float, int)
+        fmin, fmax = 0.0, 0.0
         for cpu, conf in self.settings.items():
             fmin, fmax = conf.freqs
             self.tree_store.append(
@@ -716,7 +720,9 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
     def on_toall_toggled(self, widget):
         """Enable/Disable cpu_box"""
         cpu = self._get_active_cpu()
-        settings = self.settings[cpu]
+        settings = self.settings.get(cpu)
+        if not settings:
+            return
         if widget.get_active():
             for cpu, conf in self.settings.items():
                 conf.freqs = settings.freqs
@@ -800,7 +806,9 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
         if self.refreshing:
             return
         cpu = self._get_active_cpu()
-        conf = self.settings[cpu]
+        conf = self.settings.get(cpu)
+        if not conf:
+            return
         conf.online = self.cpu_online.get_active()
         self._set_sliders_sensitive(conf.online)
         self.apply_btn.set_sensitive(self.is_conf_changed)
@@ -990,7 +998,7 @@ class CpupowerGuiWindow(Gtk.ApplicationWindow):
         avail = HELPER.get_cpus_available()
         if avail:
             return [int(cpu) for cpu in avail]
-        return avail
+        return []
 
     @property
     def is_conf_changed(self):
