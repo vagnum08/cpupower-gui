@@ -5,6 +5,7 @@ DefaultDependencies=no
 After=syslog.target local-fs.target multi-user.target
 Before=shutdown.target
 ConditionPathExists=@bindir@/cpupower-gui
+ConditionPathExistsGlob=/sys/devices/system/cpu/cpu[0-9]*/cpufreq
 
 [Service]
 Type=oneshot
