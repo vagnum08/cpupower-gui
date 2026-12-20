@@ -6,7 +6,7 @@ Wants=default.target graphical-session-pre.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=@bindir@/cpupower-gui config
+ExecStart=@bindir@/cpupower-gui config -a
 ExecStartPost=/bin/logger -t cpupower-gui "Applied user CPU power configuration"
 TimeoutSec=30
 Environment=XDG_RUNTIME_DIR=%t
